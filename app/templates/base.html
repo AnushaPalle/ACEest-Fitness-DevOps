@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACEest Fitness</title>
+  <style>
+    body{font-family:Arial,sans-serif;margin:0;background:#f4f5f7;color:#20242a}header{background:#20242a;color:#f2c94c;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}main{max-width:1050px;margin:28px auto;padding:0 18px}.card{background:white;padding:20px;margin:16px 0;border-radius:9px;box-shadow:0 1px 5px #0001}input,select,button{padding:9px;margin:5px 4px 5px 0}button,.btn{background:#20242a;color:white;border:0;border-radius:5px;padding:9px 13px;text-decoration:none;cursor:pointer}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #ddd}.flash{padding:10px;background:#fff3cd;margin:8px 0}.muted{color:#626a73}.inline{display:inline-block}
+  </style>
+</head><body>
+<header><strong>ACEest Fitness &amp; Gym</strong>{% if session.get('username') %}<span>{{ session.username }} ({{ session.role }}) <form class="inline" method="post" action="{{ url_for('logout') }}"><button>Log out</button></form></span>{% endif %}</header>
+<main>{% for category,message in get_flashed_messages(with_categories=true) %}<div class="flash">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main>
+</body></html>
