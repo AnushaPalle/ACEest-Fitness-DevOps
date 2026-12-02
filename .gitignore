@@ -9,3 +9,5 @@ instance/*.db
 test-results.xml
 .coverage
 htmlcov/
+.idea/
+.venv/

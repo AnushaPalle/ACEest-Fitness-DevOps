@@ -6,3 +6,5 @@ __pycache__
 instance
 *.db
 .env
+.idea
+test-results.xml

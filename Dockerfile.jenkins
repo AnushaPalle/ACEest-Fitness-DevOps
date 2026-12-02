@@ -1,0 +1,27 @@
+FROM jenkins/jenkins:lts-jdk21
+
+USER root
+
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    python3-venv \
+    docker.io \
+    git \
+    curl \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN if getent group 991 >/dev/null; then \
+      SOCKET_GROUP="$(getent group 991 | cut -d: -f1)"; \
+    else \
+      groupadd -g 991 colima-docker && SOCKET_GROUP=colima-docker; \
+    fi && usermod -aG "$SOCKET_GROUP" jenkins
+
+RUN ARCH="$(dpkg --print-architecture)" && \
+    curl -fsSLo /usr/local/bin/kubectl \
+    "https://dl.k8s.io/release/v1.37.3/bin/linux/${ARCH}/kubectl" && \
+    chmod +x /usr/local/bin/kubectl && \
+    kubectl version --client
+
+USER jenkins
