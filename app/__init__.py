@@ -110,23 +110,19 @@ def init_db(app):
     """)
 
     # Create default admin user if one does not exist.
-    admin = conn.execute(
-        "SELECT username FROM users WHERE username = 'admin'"
-    ).fetchone()
+    password_hash = generate_password_hash(
+        app.config["DEFAULT_ADMIN_PASSWORD"],
+        method="pbkdf2:sha256"
+    )
 
-    if not admin:
-        password_hash = generate_password_hash(
-            app.config["DEFAULT_ADMIN_PASSWORD"],
-            method="pbkdf2:sha256"
-        )
-
-        conn.execute(
-            """
-            INSERT INTO users (username, password_hash, role)
-            VALUES (?, ?, ?)
-            """,
-            ("admin", password_hash, "Admin")
-        )
+    conn.execute(
+        """
+        INSERT INTO users (username, password_hash, role)
+        VALUES (?, ?, ?)
+        ON CONFLICT(username) DO NOTHING
+        """,
+        ("admin", password_hash, "Admin")
+    )
 
     conn.commit()
     conn.close()
